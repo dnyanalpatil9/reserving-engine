@@ -1,0 +1,15 @@
+# Render.com deployment (free tier) for the STATELESS online UI.
+# The stateful local UI (app.py / reserving.webapp) is not exposed online.
+services:
+  - type: web
+    name: reserving-engine
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Free-tier note: the instance spins down when idle and cold-starts in
+    # ~1 minute; the results cache is in /tmp and never survives restarts,
+    # which is exactly the privacy behaviour we want.
+    startCommand: gunicorn --workers 2 --timeout 120 --bind 0.0.0.0:$PORT reserving.webapp_online:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6

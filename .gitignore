@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+venv/
+
+# Policy data stays local — the online app is stateless and the repo must
+# contain no real model point files.
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
